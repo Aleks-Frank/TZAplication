@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title>Создать карту для пользователя</title>
+</head>
+<body>
+<h1>Создать новую карту для пользователя</h1>
+<form th:action="@{/card/create/{userId}(userId=${userId})}" method="post">
+    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+
+    <div class="form-group">
+        <label for="validityPeriod">Срок действия</label>
+        <input type="date" id="validityPeriod" name="validityPeriod" required th:value="${card.validityPeriod}">
+    </div>
+
+    <div class="form-group">
+        <label for="balance">Начальный баланс</label>
+        <input type="number" id="balance" name="balance" required th:value="${card.balance}" min="0">
+    </div>
+
+    <button type="submit">Создать карту</button>
+</form>
+
+<a th:href="@{/person/{userId}/cards(userId=${userId})}" class="back-link">Вернуться к картам пользователя</a>
+<br>
+<a href="/persons" class="back-link">Вернуться к списку пользователей</a>
+</body>
+</html>

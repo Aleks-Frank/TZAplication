@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title>Карты пользователя</title>
+</head>
+<body>
+<h1>Банковские карты пользователя: <span th:text="${user.name}"></span></h1>
+
+<div th:if="${cards.empty}">
+    <p>У пользователя пока нет карт</p>
+</div>
+
+<div th:unless="${cards.empty}">
+    <table>
+        <thead>
+        <tr>
+            <th>Номер карты</th>
+            <th>Срок действия</th>
+            <th>Статус</th>
+            <th>Баланс</th>
+            <th>Действия</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="card : ${cards}">
+            <td th:text="${card.getEncryptedCard()}"></td>
+            <td th:text="${card.validityPeriod}"></td>
+            <td th:text="${card.status}"></td>
+            <td th:text="${card.balance}"></td>
+            <td>
+                <a th:if="${card != null and card.numCard != null}"
+                   th:href="@{/card/edit/{cardId}/user/{userId}(cardId=${card.numCard}, userId=${user.idPerson})}">Редактировать</a>
+                <a th:if="${card != null and card.numCard != null}"
+                   th:href="@{/card/delete/{cardId}/user/{userId}(cardId=${card.numCard}, userId=${user.idPerson})}">Удалить</a></td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+<br>
+<a th:href="@{/card/create/{userId}(userId=${user.idPerson})}" class="btn">Создать новую карту</a>
+<br>
+<a href="/persons" class="back-link">Вернуться к списку пользователей</a>
+</body>
+</html>

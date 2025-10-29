@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title>Cards</title>
+</head>
+<body>
+<div>
+    <h1>Карты пользователей</h1>
+    <table>
+        <thead>
+        <tr>
+            <th>Номер карты</th>
+            <th>Пользователей</th>
+            <th>Дата блокировки</th>
+            <th>Статус</th>
+            <th>Баланс</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="card : ${cards}">
+            <td th:text="${card.getEncryptedCard}"></td>
+            <td th:text="${card.owner}"></td>
+            <td th:text="${card.validityPeriod}"></td>
+            <td th:text="${card.status}"></td>
+            <td th:text="${card.balance}"></td>
+            <td>
+                <a th:href="@{card/edit/{id}(id=${card.numCard})}">Редактирование</a>
+                <a th:href="@{card/delete/{id}(id=${card.numCard})}">Удалить</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+<a href="/card/create">Новый счет</a>
+<a href="/persons">Пользователи</a>
+<form th:action="@{/logout}" method="post" style="display: inline;">
+    <button type="submit" class="nav-link-btn">Выйти</button>
+    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+</form>
+</body>
+</html>
